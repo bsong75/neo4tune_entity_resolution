@@ -1,0 +1,54 @@
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: er_neo4j
+    ports:
+      - "7476:7474"
+      - "7689:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      - NEO4J_PLUGINS=["graph-data-science","apoc"]
+      - TZ=America/New_York
+    volumes:
+      - er_neo4j_data:/data
+    healthcheck:
+      test: cypher-shell -u neo4j -p password "RETURN 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - er-net
+
+  flask_api:
+    build: ./server
+    container_name: er_flask_api
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./server:/app
+    env_file:
+      - ./server/.env
+    environment:
+      - TZ=America/New_York
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    networks:
+      - er-net
+
+  react_front:
+    build: ./client
+    container_name: er_react_front
+    ports:
+      - "3006:80"
+    depends_on:
+      - flask_api
+    networks:
+      - er-net
+
+volumes:
+  er_neo4j_data:
+
+networks:
+  er-net:

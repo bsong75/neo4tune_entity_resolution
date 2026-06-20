@@ -1,0 +1,11 @@
+source_id,source_system,first_name,last_name,dob,ssn,phone,email,address
+DMV-001,DMV,John,Smith,1985-03-15,123-45-6789,5551234567,john.smith@email.com,123 Main St Apt 4
+IRS-001,IRS,John,Smith,1985-03-15,123-45-6789,,jsmith@email.com,123 Main Street #4
+HOSP-001,Hospital,Jon,Smth,1985-03-15,,5551234567,john.smith@email.com,
+DMV-002,DMV,Jane,Doe,1990-07-22,987-65-4321,5559876543,jane.doe@email.com,456 Oak Avenue
+BANK-001,Bank,Jane,Doe,1990-07-22,987-65-4321,,jdoe@company.com,456 Oak Ave
+UTIL-001,Utility,Robert,Johnson,1978-11-30,,5555555555,r.johnson@email.com,789 Pine Road
+DMV-003,DMV,Bob,Johnson,1978-11-30,,5555555555,,789 Pine Rd
+HOSP-002,Hospital,Alice,Williams,1995-02-14,111-22-3333,5551112222,alice.w@email.com,321 Elm Street
+SCHOOL-001,School,Alice,Williams,1995-02-14,,,alice.w@email.com,321 Elm St
+INSUR-001,Insurance,Michael,Brown,1982-09-08,444-55-6666,5554445566,,555 Cedar Lane

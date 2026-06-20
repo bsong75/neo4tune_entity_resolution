@@ -1,0 +1,8 @@
+flask
+flask-cors
+flasgger
+neo4j
+gunicorn
+python-dotenv
+jellyfish
+openpyxl
